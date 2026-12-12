@@ -64,7 +64,7 @@ sequenceDiagram
     participant T as TTS
 
     U->>V: "Thư viện mở cửa mấy giờ?"
-    Note over V: chờ im lặng VAD_STOP_SECS (0.2s)
+    Note over V: chờ im lặng VAD_STOP_SECS (0.55s)
     V->>S: đoạn âm thanh
     S->>L: "thư viện mở cửa mấy giờ"
     L->>K: search_knowledge("giờ mở cửa thư viện")
@@ -247,7 +247,7 @@ và các lỗi bị trừ điểm: [`RUBRIC.md`](RUBRIC.md).
 | --- | --- |
 | `voice-agent check --online` báo thiếu key / bị từ chối | Sửa `.env`, không để `sk-replace_me`; kiểm tra key còn credit |
 | Trang mở được nhưng không nghe thấy gì | Cho phép micro; dùng `localhost` (không dùng IP) vì WebRTC cần secure context |
-| Bot cắt lời khi bạn ngập ngừng | Tăng `VAD_STOP_SECS` dần từ mặc định 0.2 (thử 0.6–1.0) |
+| Bot cắt lời khi bạn ngập ngừng | Tăng `VAD_STOP_SECS` dần từ cấu hình 0.55 (thử 0.6–1.0) |
 | Bot tự ngắt vì nghe tiếng loa của chính nó | Dùng tai nghe, hoặc `ALLOW_INTERRUPTIONS=false` |
 | Bot nói "chưa có thông tin" với câu có trong tài liệu | `voice-agent ask "<câu>"` để xem điểm; hạ `KB_MIN_SCORE` hoặc thêm từ khoá vào heading |
 | Lỗi 401 / 429 | Key sai hoặc hết quota |

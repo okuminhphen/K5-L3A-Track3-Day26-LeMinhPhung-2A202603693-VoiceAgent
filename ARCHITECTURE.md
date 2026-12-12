@@ -72,6 +72,10 @@ cả năm câu. C trả lời đúng cả bốn câu trong phạm vi và nhanh h
 C và thêm yêu cầu gọi tool ở lượt đầu để xử lý lỗi đã quan sát. C thay cả chiến lược dừng lượt
 và từ vựng STT, nên phép so sánh này không tách được tác động riêng của từng tham số.
 
+Trong lần kiểm tra lại cấu hình chốt, cả năm câu của CP4 đạt, không có lượt bị ngắt.
+Độ trễ trung bình của năm lượt này là 5,495 giây. Lần kiểm tra lại phát câu pandas trước
+để kiểm tra lỗi bỏ qua tool ngay đầu phiên.
+
 ## 5. Hành vi khi gặp lỗi
 
 | Tình huống | Hành vi |
