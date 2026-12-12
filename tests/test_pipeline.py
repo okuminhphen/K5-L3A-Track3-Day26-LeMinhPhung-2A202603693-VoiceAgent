@@ -57,6 +57,11 @@ def test_openai_compatible_base_url(base_env):
     assert "localhost:11434" in str(llm._client.base_url)
 
 
+def test_openai_stt_receives_vocabulary_hint(base_env):
+    cfg = load_config({**base_env, "STT_PROMPT": "Thuật ngữ Python: append, pop."})
+    assert build_stt(cfg)._settings.prompt == cfg.stt_prompt
+
+
 def test_tool_registers_on_llm(base_env):
     from voice_agent.knowledge import KnowledgeBase
 

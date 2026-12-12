@@ -27,6 +27,10 @@ from pipecat.runner.types import RunnerArguments
 from pipecat.runner.utils import create_transport
 from pipecat.transports.base_transport import BaseTransport, TransportParams
 from pipecat.turns.user_mute.always_user_mute_strategy import AlwaysUserMuteStrategy
+from pipecat.turns.user_stop.speech_timeout_user_turn_stop_strategy import (
+    SpeechTimeoutUserTurnStopStrategy,
+)
+from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.workers.runner import WorkerRunner
 
 from .config import AgentConfig, load_config
@@ -49,10 +53,14 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
 
     context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
+    turn_strategies = None
+    if cfg.turn_stop_mode == "timeout":
+        turn_strategies = UserTurnStrategies(stop=[SpeechTimeoutUserTurnStopStrategy()])
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(
             vad_analyzer=build_vad(cfg),
+            user_turn_strategies=turn_strategies,
             # Không cho chen ngang: tắt mic phía agent trong lúc bot đang nói.
             user_mute_strategies=[] if cfg.allow_interruptions else [AlwaysUserMuteStrategy()],
         ),
@@ -91,7 +99,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
         if cfg.greeting:
             context.add_message({"role": "assistant", "content": cfg.greeting})
             transcript.write("assistant", cfg.greeting, greeting=True)
-            await worker.queue_frames([TTSSpeakFrame(cfg.greeting)])
+            await worker.queue_frames([TTSSpeakFrame(cfg.greeting, append_to_context=False)])
         else:
             context.add_message(
                 {"role": "developer", "content": "Hãy chào và giới thiệu bản thân trong một câu."}

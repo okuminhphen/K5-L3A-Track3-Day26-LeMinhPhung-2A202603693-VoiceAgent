@@ -34,6 +34,7 @@ def test_placeholder_key_counts_as_missing(base_env):
         ("VAD_CONFIDENCE", "1.5"),
         ("LLM_PROVIDER", "unknown"),
         ("STT_PROVIDER", "whisper-local"),
+        ("TURN_STOP_MODE", "unknown"),
     ],
 )
 def test_out_of_range_or_unknown_values_rejected(base_env, name, value):

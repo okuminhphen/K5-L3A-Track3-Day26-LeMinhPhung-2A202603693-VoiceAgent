@@ -15,6 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 LLM_PROVIDERS = ("openai", "anthropic")
 STT_PROVIDERS = ("openai", "deepgram")
 TTS_PROVIDERS = ("openai", "cartesia")
+TURN_STOP_MODES = ("smart", "timeout")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
@@ -59,6 +60,7 @@ class AgentConfig:
 
     stt_provider: str = "openai"
     stt_model: str = ""
+    stt_prompt: str = ""
 
     tts_provider: str = "openai"
     tts_model: str = ""
@@ -68,6 +70,7 @@ class AgentConfig:
 
     vad_stop_secs: float = 0.2
     vad_confidence: float = 0.7
+    turn_stop_mode: str = "smart"
     allow_interruptions: bool = True
 
     api_keys: Mapping[str, str] = field(default_factory=dict, repr=False)
@@ -91,6 +94,7 @@ class AgentConfig:
         _check_choice(errors, "LLM_PROVIDER", self.llm_provider, LLM_PROVIDERS)
         _check_choice(errors, "STT_PROVIDER", self.stt_provider, STT_PROVIDERS)
         _check_choice(errors, "TTS_PROVIDER", self.tts_provider, TTS_PROVIDERS)
+        _check_choice(errors, "TURN_STOP_MODE", self.turn_stop_mode, TURN_STOP_MODES)
         _check_range(errors, "LLM_TEMPERATURE", self.llm_temperature, 0.0, 2.0)
         _check_range(errors, "LLM_MAX_TOKENS", self.llm_max_tokens, 16, 4096)
         _check_range(errors, "TTS_SPEED", self.tts_speed, 0.25, 1.5)
@@ -125,7 +129,8 @@ class AgentConfig:
             "stt": f"{self.stt_provider}:{self.model_for('stt') or 'default'}",
             "tts": f"{self.tts_provider}:{self.model_for('tts') or 'default'} "
             f"voice={self.tts_voice} speed={self.tts_speed}",
-            "vad": f"stop_secs={self.vad_stop_secs}, confidence={self.vad_confidence}",
+            "vad": f"stop_secs={self.vad_stop_secs}, confidence={self.vad_confidence} "
+            f"turn_stop={self.turn_stop_mode}",
             "interruptions": str(self.allow_interruptions),
             **{
                 API_KEY_ENV[p]: mask_secret(self.api_key(p))
@@ -166,6 +171,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         llm_max_tokens=_parse(errors, "LLM_MAX_TOKENS", get("LLM_MAX_TOKENS", "300"), int),
         stt_provider=get("STT_PROVIDER", "openai").lower() or "openai",
         stt_model=get("STT_MODEL"),
+        stt_prompt=get("STT_PROMPT"),
         tts_provider=get("TTS_PROVIDER", "openai").lower() or "openai",
         tts_model=get("TTS_MODEL"),
         tts_voice=get("TTS_VOICE", "marin"),
@@ -173,6 +179,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         tts_instructions=get("TTS_INSTRUCTIONS"),
         vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),
         vad_confidence=_parse(errors, "VAD_CONFIDENCE", get("VAD_CONFIDENCE", "0.7"), float),
+        turn_stop_mode=get("TURN_STOP_MODE", "smart").lower() or "smart",
         allow_interruptions=_parse_bool(errors, "ALLOW_INTERRUPTIONS", get("ALLOW_INTERRUPTIONS")),
         api_keys={p: get(name) for p, name in API_KEY_ENV.items()},
     )
