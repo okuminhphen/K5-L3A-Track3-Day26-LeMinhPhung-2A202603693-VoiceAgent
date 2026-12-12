@@ -12,6 +12,10 @@ Track 3A / 3B · Voice model & agent
 Tài liệu: [Checkpoints](CHECKPOINTS.md) · [Hướng dẫn nộp](SUBMISSION.md) ·
 [Tiêu chí chấm](RUBRIC.md) · [Quy định](RULES.md) · [Thông tin nhóm](TEAM.md)
 
+**Bài làm cá nhân của Lê Minh Phụng (2A202603693).** Trợ lý Python List hỗ trợ người mới học
+Python 3.12 về các thao tác với danh sách. [Kho kiến thức](knowledge/faq.md) và
+[báo cáo đánh giá](docs/EVALUATION.md) ghi rõ phạm vi và cách kiểm tra.
+
 ## Mục tiêu
 
 Xây dựng một **voice agent hỏi đáp bằng tiếng Việt** chạy thời gian thực trên trình duyệt:
@@ -117,7 +121,7 @@ voice-agent run
 ```
 
 Mở <http://localhost:7860/client>, bấm **Connect**, cho phép micro và nói thử:
-*"Voice agent là gì?"*, *"Làm sao để giảm độ trễ?"*, *"Giá vàng hôm nay bao nhiêu?"*.
+*"Dùng chỉ số âm trừ một thì lấy phần tử nào?"* và *"Cài thư viện pandas bằng pip thế nào?"*.
 
 Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Log terminal in
 `TTFB` của STT/LLM/TTS — dùng để điền bảng latency.
@@ -125,7 +129,7 @@ Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Lo
 Lệnh offline hữu ích (không cần mic, không gọi API):
 
 ```bash
-voice-agent ask "độ trễ là gì"     # xem tool search_knowledge trả gì
+voice-agent ask "Thiếu chỉ số thì pop trả về gì?"  # xem tool search_knowledge trả gì
 voice-agent eval                   # retrieval accuracy trên eval/questions.json
 ```
 

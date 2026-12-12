@@ -1,12 +1,18 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {"question": "Cặp ngoặc vuông không có gì bên trong tạo ra cái gì?", "expect": "Tạo danh sách rỗng bằng ngoặc vuông"},
+  {"question": "Dùng chỉ số âm trừ một thì lấy phần tử nào?", "expect": "Truy cập phần tử bằng chỉ số âm"},
+  {"question": "Cat lat co lay luon phan tu o can phai khong?", "expect": "Cắt lát danh sách và cận phải"},
+  {"question": "Gọi append với một list con thì nó thêm mấy phần tử?", "expect": "Append thêm một phần tử vào cuối"},
+  {"question": "Extend có trải từng món trong dãy vào list của mình không?", "expect": "Extend nối từng phần tử của một dãy"},
+  {"question": "Muốn chèn một món lên đầu thì gọi insert với chỉ số bao nhiêu?", "expect": "Insert chèn vào trước một vị trí"},
+  {"question": "Có hai giá trị giống nhau thì remove xóa mục nào?", "expect": "Remove xoá lần xuất hiện đầu tiên theo giá trị"},
+  {"question": "Goi pop ma khong truyen chi so thi no tra ve cai gi?", "expect": "Pop lấy ra và trả về phần tử đã xoá"},
+  {"question": "Dùng clear thì biến trỏ cùng list có thấy list rỗng luôn không?", "expect": "Clear dọn sạch danh sách hiện tại"},
+  {"question": "Nếu giá trị không xuất hiện thì count cho kết quả mấy?", "expect": "Count đếm số lần một giá trị xuất hiện"},
+  {"question": "Muốn sắp xếp mà giữ nguyên list cũ thì gọi sorted được không?", "expect": "Sort sắp xếp tại chỗ và Sorted tạo danh sách mới"},
+  {"question": "Sao chép nông rồi sửa list con thì bản gốc có đổi theo không?", "expect": "Copy sao chép nông danh sách lồng nhau"},
+  {"question": "Visa du lịch Nhật Bản cần giấy tờ nào?", "expect": null},
+  {"question": "Cài thư viện pandas bằng pip thế nào?", "expect": null},
+  {"question": "Mảng NumPy có hỗ trợ phép nhân ma trận không?", "expect": null},
+  {"question": "Danh sách môn học bắt buộc của ngành khoa học máy tính gồm gì?", "expect": null}
 ]

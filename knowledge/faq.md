@@ -1,34 +1,67 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Python 3.12 — Danh sách (`list`)
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Tài liệu hỏi đáp cho người mới học Python. Nội dung được diễn giải từ [Python Tutorial — More on Lists](https://docs.python.org/3.12/tutorial/datastructures.html#more-on-lists), [Sequence Types](https://docs.python.org/3.12/library/stdtypes.html#sequence-types-list-tuple-range) và [Python Tutorial — Lists](https://docs.python.org/3.12/tutorial/introduction.html#lists).
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Tạo danh sách rỗng bằng ngoặc vuông
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+Cặp ngoặc vuông không chứa phần tử, `[]`, tạo một danh sách rỗng. Gọi `list()` không đối số cũng tạo một danh sách rỗng.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Truy cập phần tử bằng chỉ số âm
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+Chỉ số âm đếm từ cuối danh sách. `a[-1]` lấy phần tử cuối cùng, `a[-2]` lấy phần tử áp cuối. Truy cập một chỉ số không tồn tại gây `IndexError`.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Cắt lát danh sách và cận phải
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+`a[i:j]` lấy một danh sách mới từ chỉ số `i` đến trước `j`, nên không bao gồm phần tử ở `j`. Có thể bỏ cận đầu hoặc cận cuối để cắt từ đầu hoặc đến hết danh sách.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Append thêm một phần tử vào cuối
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+`a.append(x)` thêm `x` làm đúng một phần tử ở cuối. Nếu `x` là một list con (danh sách con) thì cả list con được đưa vào như một phần tử. Phương thức sửa trực tiếp `a` và trả về `None`.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Extend nối từng phần tử của một dãy
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+`a.extend(iterable)` lấy từng phần tử từ đối tượng có thể lặp và thêm vào cuối `a`. Ví dụ, mở rộng danh sách chứa số 1 bằng dãy 2, 3 tạo danh sách 1, 2, 3. Phương thức trả về `None`.
+
+## Insert chèn vào trước một vị trí
+
+`a.insert(i, x)` chèn `x` ngay trước phần tử hiện có tại vị trí `i`. Ví dụ, chỉ số 0 đưa phần tử mới lên đầu danh sách.
+
+## Remove xoá lần xuất hiện đầu tiên theo giá trị
+
+`a.remove(x)` tìm phần tử đầu tiên bằng `x` và xoá phần tử đó. Các lần xuất hiện còn lại được giữ. Nếu không tìm thấy giá trị, Python báo `ValueError`.
+
+## Pop lấy ra và trả về phần tử đã xoá
+
+`a.pop(i)` xoá phần tử theo chỉ số `i` và trả về giá trị vừa lấy ra. Gọi `pop()` mà không truyền chỉ số sẽ lấy phần tử cuối. Danh sách rỗng hoặc chỉ số không hợp lệ gây `IndexError`.
+
+## Clear dọn sạch danh sách hiện tại
+
+`a.clear()` xoá toàn bộ phần tử ngay trên danh sách hiện tại. Mọi biến đang trỏ đến cùng danh sách đều thấy nó rỗng. Phương thức trả về `None`.
+
+## Index tìm vị trí đầu tiên của một giá trị
+
+`a.index(x)` trả về chỉ số, tính từ 0, của phần tử đầu tiên bằng `x`. Nếu không có giá trị đó, Python báo `ValueError`.
+
+## Count đếm số lần một giá trị xuất hiện
+
+`a.count(x)` đếm bao nhiêu phần tử bằng `x`. Hàm trả về 0 nếu không có phần tử nào bằng `x`.
+
+## Sort sắp xếp tại chỗ và Sorted tạo danh sách mới
+
+`a.sort()` sắp xếp trực tiếp danh sách `a` và trả về `None`. `sorted(a)` trả về danh sách mới đã sắp xếp và giữ nguyên thứ tự của `a`. Dùng `reverse=True` nếu muốn sắp xếp giảm dần.
+
+## Reverse đảo ngược thứ tự hiện có
+
+`a.reverse()` đảo thứ tự của các phần tử trong chính danh sách hiện tại và trả về `None`. Nó không so sánh giá trị để sắp xếp.
+
+## Copy sao chép nông danh sách lồng nhau
+
+`a.copy()` tạo danh sách ngoài mới, nhưng các phần tử bên trong vẫn được tham chiếu chung. Nếu một phần tử là danh sách con và bạn sửa danh sách con đó, cả hai bản ngoài đều thấy thay đổi.
+
+## List comprehension tạo danh sách bằng biểu thức
+
+List comprehension kết hợp biểu thức tạo giá trị và vòng lặp trong một cặp ngoặc vuông. Ví dụ, `[x * x for x in a]` tạo danh sách bình phương. Thêm `if` phía sau vòng lặp để lọc phần tử đầu vào.
+
+## List làm ngăn xếp LIFO
+
+Dùng `append()` để đẩy vào cuối và `pop()` để lấy từ cuối. Phần tử được đưa vào sau cùng sẽ được lấy ra trước, theo nguyên tắc LIFO.
