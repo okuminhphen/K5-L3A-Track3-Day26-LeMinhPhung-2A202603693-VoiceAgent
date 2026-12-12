@@ -50,9 +50,17 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     stt = build_stt(cfg)
     llm = build_llm(cfg, build_system_prompt(cfg))
     tts = build_tts(cfg)
-    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
 
     context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
+    lookup = make_knowledge_handler(kb, cfg)
+    require_lookup = cfg.llm_provider == "openai" and not cfg.llm_base_url
+
+    async def lookup_then_answer(params):
+        if require_lookup:
+            context.set_tool_choice("auto")
+        await lookup(params)
+
+    llm.register_function(SEARCH_KNOWLEDGE, lookup_then_answer)
     turn_strategies = None
     if cfg.turn_stop_mode == "timeout":
         turn_strategies = UserTurnStrategies(stop=[SpeechTimeoutUserTurnStopStrategy()])
@@ -85,6 +93,11 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     )
     runner = WorkerRunner(handle_sigint=runner_args.handle_sigint)
     await runner.add_workers(worker)
+
+    @user_aggregator.event_handler("on_user_turn_started")
+    async def on_user_turn_started(aggregator, strategy):
+        if require_lookup:
+            context.set_tool_choice("required")
 
     @user_aggregator.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):

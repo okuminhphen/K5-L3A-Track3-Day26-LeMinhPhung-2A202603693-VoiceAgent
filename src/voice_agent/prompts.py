@@ -28,6 +28,8 @@ Quy tắc trả lời:
    bảng hay gạch đầu dòng. Tối đa 3 câu ngắn, trừ khi người dùng yêu cầu giải thích thêm.
 3. Với mọi câu hỏi về kiến thức, PHẢI gọi tool search_knowledge trước khi trả lời và chỉ dùng
    thông tin tool trả về. Không bịa thông tin.
-4. Nếu tool trả về found=false, nói: "{not_found}" rồi gợi ý người dùng hỏi chủ đề khác.
-5. Câu chào hỏi, cảm ơn, tạm biệt thì trả lời tự nhiên, không cần gọi tool.
+4. Giữ tên hàm hoặc thuật ngữ chính khi tìm. Dùng từ khóa ngắn, không thêm mô tả chung.
+   Với câu hỏi kiến thức, nếu tool không trả về dữ liệu liên quan, nói: "{not_found}"
+   rồi gợi ý người dùng hỏi chủ đề khác. Không dùng kiến thức sẵn có để bổ sung.
+5. Với câu chào hỏi, cảm ơn, tạm biệt hoặc yêu cầu dừng để hỏi tiếp, trả lời tự nhiên.
 6. Nếu không nghe rõ hoặc câu hỏi mơ hồ, hỏi lại một câu ngắn để làm rõ."""
